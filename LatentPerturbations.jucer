@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="LtPbfx" name="LatentPerturbations" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1"
+              companyName="Allendia" companyWebsite="https://allendia.com"
+              companyEmail="support@allendia.com" version="1.0.0"
+              pluginName="LatentPerturbations"
+              pluginDesc="Real-time VAE latent-space webcam perturbation"
+              pluginManufacturer="Allendia" bundleIdentifier="com.Allendia.LatentPerturbations"
+              pluginCode="Ltpb" pluginCharacteristicsValue=""
+              pluginFormats="buildStandalone,buildVST3" pluginManufacturerCode="Alle"
+              cameraPermissionNeeded="1"
+              cameraPermissionText="This application uses the camera to perturb the latent space in real time.">
+  <MAINGROUP id="LtPbmg" name="LatentPerturbations">
+    <GROUP id="SrcGrp1" name="Source">
+      <FILE id="ProcCpp" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="ProcHhh" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="EditCpp" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <FILE id="EditHhh" name="PluginEditor.h" compile="0" resource="0"
+            file="Source/PluginEditor.h"/>
+      <FILE id="VaeCpp0" name="VaeModel.cpp" compile="1" resource="0"
+            file="Source/VaeModel.cpp"/>
+      <FILE id="VaeHhh0" name="VaeModel.h" compile="0" resource="0"
+            file="Source/VaeModel.h"/>
+      <FILE id="PrtCpp0" name="LatentPerturbation.cpp" compile="1" resource="0"
+            file="Source/LatentPerturbation.cpp"/>
+      <FILE id="PrtHhh0" name="LatentPerturbation.h" compile="0" resource="0"
+            file="Source/LatentPerturbation.h"/>
+      <FILE id="EngCpp0" name="VideoEngine.cpp" compile="1" resource="0"
+            file="Source/VideoEngine.cpp"/>
+      <FILE id="EngHhh0" name="VideoEngine.h" compile="0" resource="0"
+            file="Source/VideoEngine.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics"        showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices"       showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats"       showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors"    showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils"         showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core"                showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures"     showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events"              showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics"            showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics"          showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra"           showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_video"               showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0"
+               JUCE_USE_CAMERA="1"/>
+  <EXPORTFORMATS>
+    <XCODE_MAC targetFolder="Builds/MacOSX"
+               extraCompilerFlags="-I/Users/hugo/Downloads/libtorch/include -I/Users/hugo/Downloads/libtorch/include/torch/csrc/api/include"
+               extraLinkerFlags="-L/Users/hugo/Downloads/libtorch/lib -ltorch -ltorch_cpu -lc10 -Wl,-rpath,/Users/hugo/Downloads/libtorch/lib">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug"   targetName="LatentPerturbations"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="LatentPerturbations"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics"        path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices"       path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats"       path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors"    path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils"         path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_core"                path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures"     path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_events"              path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics"            path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics"          path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra"           path="/Users/hugo/JUCE/modules"/>
+        <MODULEPATH id="juce_video"               path="/Users/hugo/JUCE/modules"/>
+      </MODULEPATHS>
+    </XCODE_MAC>
+  </EXPORTFORMATS>
+</JUCERPROJECT>
